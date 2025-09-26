@@ -9,6 +9,7 @@ add_custom_target(inner_lib_rust
 
 target_sources(inner_lib_rust
     PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml 
         ${CMAKE_CURRENT_SOURCE_DIR}/src/lib.rs
         ${CMAKE_CURRENT_SOURCE_DIR}/include/inner_lib/inner_lib.h)
 
