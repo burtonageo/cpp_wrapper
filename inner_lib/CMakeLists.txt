@@ -35,7 +35,7 @@ if (BUILD_TY IN_LIST DEBUG_CONFIGURATIONS)
             inner_lib_rust
         POST_BUILD
         COMMAND
-            ${CARGO} build --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target --manifest-path ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml
+            ${CARGO} build --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target
         WORKING_DIRECTORY
             ${CMAKE_CURRENT_SOURCE_DIR})
 
@@ -48,7 +48,7 @@ else()
             inner_lib_rust
         POST_BUILD
         COMMAND
-            ${CARGO} build --release --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target --manifest-path ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml
+            ${CARGO} build --release --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target
         WORKING_DIRECTORY
             ${CMAKE_CURRENT_SOURCE_DIR})
 
