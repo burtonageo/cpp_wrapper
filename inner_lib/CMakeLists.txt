@@ -22,6 +22,10 @@ add_library(${PROJECT_NAME} INTERFACE)
 
 add_dependencies(${PROJECT_NAME} inner_lib_rust)
 
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE "debug")
+endif()
+
 string(TOLOWER ${CMAKE_BUILD_TYPE} BUILD_TY)
 list(TRANSFORM DEBUG_CONFIGURATIONS TOLOWER)
 
