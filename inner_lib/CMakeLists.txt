@@ -1,5 +1,5 @@
-cmake_minimum_required (VERSION 4.1.0)
-project(inner_lib_cpp)
+cmake_minimum_required(VERSION 4.1.0)
+project(inner_lib_c C)
 
 add_custom_target(inner_lib_rust
     DEPENDS
@@ -15,39 +15,46 @@ target_sources(inner_lib_rust
 
 find_program(CARGO cargo)
 if(NOT CARGO)
-    message(FATAL_ERROR "Cargo not found")
+    message(FATAL_ERROR "Cargo not found - please ensure that you have a valid rust installation")
 endif()
-
-add_custom_command(
-    TARGET
-        inner_lib_rust
-    POST_BUILD
-    COMMAND
-        ${CARGO} build --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target --manifest-path ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml
-    BYPRODUCTS
-        ${CMAKE_BINARY_DIR}/inner_lib_rust/target/debug/libinner_lib.a
-    WORKING_DIRECTORY
-        ${CMAKE_CURRENT_SOURCE_DIR})
-
-add_custom_command(
-    TARGET
-        inner_lib_rust
-    POST_BUILD
-    COMMAND
-        ${CARGO} build --release --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target --manifest-path ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml
-    BYPRODUCTS
-        ${CMAKE_BINARY_DIR}/inner_lib_rust/target/release/libinner_lib.a
-    WORKING_DIRECTORY
-        ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_library(${PROJECT_NAME} INTERFACE)
 
 add_dependencies(${PROJECT_NAME} inner_lib_rust)
 
+string(TOLOWER ${CMAKE_BUILD_TYPE} BUILD_TY)
+list(TRANSFORM DEBUG_CONFIGURATIONS TOLOWER)
+
+if (BUILD_TY IN_LIST DEBUG_CONFIGURATIONS)
+    add_custom_command(
+        TARGET
+            inner_lib_rust
+        POST_BUILD
+        COMMAND
+            ${CARGO} build --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target --manifest-path ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml
+        WORKING_DIRECTORY
+            ${CMAKE_CURRENT_SOURCE_DIR})
+
+    target_link_directories(${PROJECT_NAME}
+        INTERFACE
+            ${CMAKE_BINARY_DIR}/inner_lib_rust/target/debug)
+else()
+    add_custom_command(
+        TARGET
+            inner_lib_rust
+        POST_BUILD
+        COMMAND
+            ${CARGO} build --release --target-dir ${CMAKE_BINARY_DIR}/inner_lib_rust/target --manifest-path ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml
+        WORKING_DIRECTORY
+            ${CMAKE_CURRENT_SOURCE_DIR})
+
+    target_link_directories(${PROJECT_NAME}
+        INTERFACE
+            ${CMAKE_BINARY_DIR}/inner_lib_rust/target/release)
+endif()
+
 target_link_libraries(${PROJECT_NAME}
-    INTERFACE
-        debug ${CMAKE_BINARY_DIR}/inner_lib_rust/target/debug/libinner_lib.a
-        optimized ${CMAKE_BINARY_DIR}/inner_lib_rust/target/release/libinner_lib.a)
+    INTERFACE inner_lib)
 
 target_include_directories(${PROJECT_NAME}
     INTERFACE
