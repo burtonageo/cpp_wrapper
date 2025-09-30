@@ -1,6 +1,6 @@
 #[unsafe(no_mangle)]
 pub extern "C" fn inner_lib_add(left: u64, right: u64) -> u64 {
-    println!("Calling from rust!");
+    println!("Printing this message from rust");
     left + right
 }
 
