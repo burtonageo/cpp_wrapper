@@ -4,6 +4,21 @@ version = "0.1.0"
 edition = "2021"
 
 [lib]
-crate-type = ["staticlib", "cdylib"]
+crate-type = ["staticlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = "symbols"
+debug = "none"
+codegen-units = 1
+
+[profile.relwithdebinfo]
+inherits = "release"
+lto = false
+debug-assertions = true
+debug ="full"
+strip = "none"
+codegen-units = 4
 
 [dependencies]

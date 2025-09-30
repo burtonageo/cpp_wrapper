@@ -3,6 +3,7 @@ project(cpp_wrapper)
 
 set(CMAKE_CXX_STANDARD 23)
 set(DEBUG_CONFIGURATIONS Debug RelWithDebInfo)
+set(INNER_LIB_CARGO_PROFILE ${CMAKE_BUILD_TYPE})
 
 add_subdirectory(${CMAKE_SOURCE_DIR}/inner_lib)
 
