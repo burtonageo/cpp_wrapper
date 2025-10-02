@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 4.1.0)
 project(inner_lib_c C)
 
-set(INNER_LIB_CARGO_PROFILE "" CACHE STRING "Cargo profile used to build inner_lib rust library with")
+set(INNER_LIB_CARGO_PROFILE "debug"
+    CACHE STRING "Cargo profile used to build inner_lib rust library with")
 
 add_custom_target(inner_lib_rust
     DEPENDS
